@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendly - Smart Attendance Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= WELCOME SCREEN ================= -->
+
+<section id="welcomeScreen" class="screen active">
+
+    <div class="welcome-card">
+
+        <div class="welcome-mascot">🎓</div>
+
+        <div class="brand-small">ATTENDLY</div>
+
+        <h1>Smart Attendance Tracker</h1>
+
+        <p>
+            Track your attendance, protect your 75% target
+            and stay consistent.
+        </p>
+
+        <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your name"
+        >
+
+        <button id="startBtn">
+            Start Tracking →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAIN APP ================= -->
+
+<section id="app" class="screen">
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎓 Attendly
+        </div>
+
+        <div id="navDate"></div>
+
+    </nav>
+
+
+    <main class="container">
+
+        <!-- HERO -->
+
+        <header class="hero">
+
+            <div>
+
+                <span class="section-kicker">
+                    YOUR DASHBOARD
+                </span>
+
+                <h1>
+                    Hi, <span id="displayName">Student</span> 👋
+                </h1>
+
+                <p>
+                    Stay consistent and keep your attendance on track.
+                </p>
+
+            </div>
+
+            <div
+                class="hero-mascot"
+                id="heroMascot"
+            >
+                😎
+            </div>
+
+        </header>
+
+
+        <!-- ================= OVERVIEW ================= -->
+
+        <section class="overview-grid">
+
+            <div class="stat-card">
+
+                <span>Overall Attendance</span>
+
+                <strong id="overallPercentage">
+                    0%
+                </strong>
+
+                <small id="overallStatus">
+                    No classes yet
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>Present</span>
+
+                <strong id="totalPresent">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>Absent</span>
+
+                <strong id="totalAbsent">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>Cancelled</span>
+
+                <strong id="totalCancelled">
+                    0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TODAY PROGRESS ================= -->
+
+        <section class="glass-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-kicker">
+                        TODAY
+                    </span>
+
+                    <h2>
+                        Today's Progress
+                    </h2>
+
+                </div>
+
+                <strong id="todayProgressPercent">
+                    0%
+                </strong>
+
+            </div>
+
+            <p id="todayProgressText">
+                0 of 0 classes marked
+            </p>
+
+            <div class="progress-track">
+                <div
+                    id="todayProgressBar"
+                    class="progress-fill"
+                ></div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= ANALYTICS ================= -->
+
+        <section class="glass-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-kicker">
+                        ANALYTICS
+                    </span>
+
+                    <h2>
+                        Attendance Overview
+                    </h2>
+
+                </div>
+
+                <span class="section-icon">
+                    📊
+                </span>
+
+            </div>
+
+
+            <div class="analytics-stats">
+
+                <span>
+                    Total
+                    <b id="analyticsTotalClasses">0</b>
+                </span>
+
+                <span>
+                    Present
+                    <b id="analyticsPresent">0</b>
+                </span>
+
+                <span>
+                    Absent
+                    <b id="analyticsAbsent">0</b>
+                </span>
+
+                <span>
+                    Items
+                    <b id="analyticsOverall">0%</b>
+                </span>
+
+            </div>
+
+
+            <div class="charts-wrapper">
+
+                <div class="chart-container">
+                    <canvas id="attendanceDistributionChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="subjectAttendanceChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ATTENDANCE HISTORY ================= -->
+
+        <section class="glass-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-kicker">
+                        HISTORY
+                    </span>
+
+                    <h2>
+                        Attendance History
+                    </h2>
+
+                    <p>
+                        Review your attendance for any recorded date.
+                    </p>
+
+                </div>
+
+                <span class="section-icon">
+                    📅
+                </span>
+
+            </div>
+
+
+            <div class="history-controls">
+
+                <button
+                    id="previousHistoryDateBtn"
+                    class="history-nav-btn"
+                >
+                    ←
+                </button>
+
+                <input
+                    type="date"
+                    id="historyDateInput"
+                >
+
+                <button
+                    id="nextHistoryDateBtn"
+                    class="history-nav-btn"
+                >
+                    →
+                </button>
+
+                <button
+                    id="todayHistoryBtn"
+                    class="secondary-btn"
+                >
+                    Today
+                </button>
+
+            </div>
+
+
+            <div
+                id="historySummary"
+                class="history-summary"
+            ></div>
+
+
+            <div
+                id="historyList"
+                class="history-list"
+            ></div>
+
+        </section>
+
+
+        <!-- ================= 75% CALCULATOR ================= -->
+
+        <section class="glass-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-kicker">
+                        75% CALCULATOR
+                    </span>
+
+                    <h2>
+                        How Many Classes Can I Miss?
+                    </h2>
+
+                    <p>
+                        Check your attendance safety margin.
+                    </p>
+
+                </div>
+
+                <span class="section-icon">
+                    🎯
+                </span>
+
+            </div>
+
+
+            <div
+                id="calculator"
+                class="calculator-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- ================= ATTENDANCE STREAK ================= -->
+
+        <section class="glass-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-kicker">
+                        CONSISTENCY
+                    </span>
+
+                    <h2>
+                        Attendance Streak
+                    </h2>
+
+                    <p>
+                        Keep marking your attendance every day.
+                    </p>
+
+                </div>
+
+                <span class="section-icon">
+                    🔥
+                </span>
+
+            </div>
+
+
+            <div
+                id="streakContainer"
+                class="streak-container"
+            ></div>
+
+        </section>
+
+
+        <!-- ================= REMINDER ================= -->
+
+        <section class="glass-card reminder-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-kicker">
+                        REMINDER
+                    </span>
+
+                    <h2>
+                        Attendance Reminder
+                    </h2>
+
+                    <p>
+                        Get a browser reminder if today's attendance
+                        is still incomplete.
+                    </p>
+
+                </div>
+
+                <span class="section-icon">
+                    🔔
+                </span>
+
+            </div>
+
+
+            <div class="reminder-controls">
+
+                <label class="toggle-wrapper">
+
+                    <input
+                        type="checkbox"
+                        id="reminderToggle"
+                    >
+
+                    <span class="toggle-slider"></span>
+
+                </label>
+
+
+                <span>
+                    Enable Reminder
+                </span>
+
+            </div>
+
+
+            <div class="reminder-time-row">
+
+                <label>
+                    Reminder Time
+                </label>
+
+                <input
+                    type="time"
+                    id="reminderTime"
+                    value="18:00"
+                >
+
+                <button
+                    id="testReminderBtn"
+                    class="secondary-btn"
+                >
+                    🔔 Test
+                </button>
+
+            </div>
+
+
+            <div
+                id="reminderStatus"
+                class="reminder-status"
+            >
+                Reminder is off.
+            </div>
+
+        </section>
+
+
+        <!-- ================= SUBJECTS ================= -->
+
+        <section class="glass-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-kicker">
+                        SUBJECTS
+                    </span>
+
+                    <h2>
+                        Your Subjects
+                    </h2>
+
+                </div>
+
+                <button
+                    id="addSubjectBtn"
+                    class="add-btn"
+                >
+                    + Add Subject
+                </button>
+
+            </div>
+
+
+            <div
+                id="subjectsContainer"
+                class="items-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- ================= LABS ================= -->
+
+        <section class="glass-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-kicker">
+                        LABS
+                    </span>
+
+                    <h2>
+                        Your Labs
+                    </h2>
+
+                </div>
+
+                <button
+                    id="addLabBtn"
+                    class="add-btn"
+                >
+                    + Add Lab
+                </button>
+
+            </div>
+
+
+            <div
+                id="labsContainer"
+                class="items-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- ================= SMART MESSAGE ================= -->
+
+        <section
+            id="completionMessage"
+            class="smart-message"
+        ></section>
+
+
+        <!-- ================= RESET ================= -->
+
+        <button
+            id="clearTodayBtn"
+            class="reset-btn"
+        >
+            🗑️ Clear Today's Attendance
+        </button>
+
+
+        <!-- ================= DONE ================= -->
+
+        <button
+            id="doneTodayBtn"
+            class="done-btn"
+        >
+            Done for Today ✓
+        </button>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+        Attendly • Smart Attendance Tracker
+    </footer>
+
+</section>
+
+
+
+<!-- ================= DAILY SUMMARY ================= -->
+
+<section
+    id="dailySummaryScreen"
+    class="screen summary-screen"
+>
+
+    <div class="summary-card">
+
+        <div
+            id="summaryMascot"
+            class="summary-mascot"
+        >
+            🎉
+        </div>
+
+        <span class="section-kicker">
+            DAILY CHECK
+        </span>
+
+        <h1 id="summaryTitle">
+            Today's Attendance Marked!
+        </h1>
+
+        <p id="summaryText"></p>
+
+
+        <div
+            id="missedAttendanceBox"
+            class="missed-box"
+        >
+
+            <h3>
+                You missed:
+            </h3>
+
+            <div id="missedSubjectsList"></div>
+
+        </div>
+
+
+        <div class="summary-stats">
+
+            <span>
+                Present
+                <b id="summaryPresent">0</b>
+            </span>
+
+            <span>
+                Absent
+                <b id="summaryAbsent">0</b>
+            </span>
+
+            <span>
+                Cancelled
+                <b id="summaryCancelled">0</b>
+            </span>
+
+            <span>
+                No Class
+                <b id="summaryNoClass">0</b>
+            </span>
+
+        </div>
+
+
+        <button
+            id="backToDashboardBtn"
+            class="done-btn"
+        >
+            ← Back to Dashboard
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= ADD MODAL ================= -->
+
+<div
+    id="modalOverlay"
+    class="modal-overlay"
+>
+
+    <div class="modal-card">
+
+        <button
+            id="closeModalBtn"
+            class="modal-close"
+        >
+            ×
+        </button>
+
+        <span class="section-kicker">
+            ADD ITEM
+        </span>
+
+        <h2 id="modalTitle">
+            Add Subject
+        </h2>
+
+        <input
+            type="text"
+            id="itemNameInput"
+            placeholder="Enter name"
+        >
+
+        <button
+            id="saveItemBtn"
+            class="done-btn"
+        >
+            Save
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= DELETE MODAL ================= -->
+
+<div
+    id="deleteModalOverlay"
+    class="modal-overlay"
+>
+
+    <div class="modal-card">
+
+        <button
+            id="closeDeleteModalBtn"
+            class="modal-close"
+        >
+            ×
+        </button>
+
+        <h2>
+            Delete Item?
+        </h2>
+
+        <p id="deleteMessage"></p>
+
+        <div class="modal-buttons">
+
+            <button
+                id="cancelDeleteBtn"
+                class="secondary-btn"
+            >
+                Cancel
+            </button>
+
+            <button
+                id="confirmDeleteBtn"
+                class="danger-btn"
+            >
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= CLEAR TODAY MODAL ================= -->
+
+<div
+    id="clearTodayModalOverlay"
+    class="modal-overlay"
+>
+
+    <div class="modal-card">
+
+        <h2>
+            Clear Today's Attendance?
+        </h2>
+
+        <p>
+            Only today's attendance records will be removed.
+            Your subjects, labs and previous history will stay safe.
+        </p>
+
+        <div class="modal-buttons">
+
+            <button
+                id="cancelClearTodayBtn"
+                class="secondary-btn"
+            >
+                Cancel
+            </button>
+
+            <button
+                id="confirmClearTodayBtn"
+                class="danger-btn"
+            >
+                Clear Today
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast">
+
+    <span id="toastIcon">
+        ✓
+    </span>
+
+    <span id="toastMessage">
+        Done
+    </span>
+
+</div>
+
+
+
+<!-- ================= CONFETTI ================= -->
+
+<div id="confettiContainer"></div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
